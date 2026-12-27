@@ -27,6 +27,8 @@ See your Proxmox VE servers on one page: machines, backups, storage, alerts. Add
 
 Install it from the Community page: this adds the page (folder `proxmox`), not the dashboard card. By hand:
 
+`<workspace>` is your Harness workspace folder, the one that holds `tasks.json`.
+
 ```bash
 git clone https://github.com/T4nguy01/harness-proxmox /tmp/harness-proxmox
 cp -r /tmp/harness-proxmox/proxmox <workspace>/extensions/proxmox
@@ -93,7 +95,7 @@ Nothing runs without you. Each action first shows what it will do and waits for 
 ## Remove
 
 1. Remove your servers on the page, or delete the `PVE_TOKEN_*` and `PVE_CONTROL_*` keys in **Settings → Keys**.
-2. Delete `<workspace>/extensions/proxmox` and `proxmox-carte`, then rescan. The state folder is `/var/lib/claude-maxxing/extensions/proxmox`.
+2. Delete `<workspace>/extensions/proxmox` and `proxmox-carte`, then rescan. The state folder is `/var/lib/claude-maxxing/extensions/proxmox` on a server install, or `extensions/proxmox` inside the state folder of your installation (by default `~/.harness-maxxing/state`).
 3. On Proxmox, delete the accounts, which cancels their tokens: `pveum user delete harness@pve`. If you turned control on, also run `pveum user delete harness-control@pve` and `pveum role delete HarnessControl`.
 
 ## Development
